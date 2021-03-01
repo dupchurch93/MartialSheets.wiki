@@ -157,73 +157,95 @@ As a **logged-in user**, I want to **see all the characters in EasySheets**, so 
 ### Acceptance Criteria
 
 1. **Given** that I'm a logged in user
-  - **When** I navigate to `/`
-  - **Then** I will see any previously created characters represented in character cards with the newest first.
+   - **When** I navigate to `/`
+   - **Then** I will see any previously created characters represented in character cards with the newest first.
 2. **When** I click on a filter from the left panel
-  - **Then** I will only see character cards that pertain to that filter.
+   - **Then** I will only see character cards that pertain to that filter.
 3. **When** I click on a character card
-  - **Then** I will be redicted to that character's page of route `/characters/:characterId`.
+   - **Then** I will be redicted to that character's page of route `/characters/:characterId`.
 4. **When** I'm on the `/`
-  - **Then** I will see a 'Create Character' button.
-5. **When** I click on the 'Create Character' button
-  - **Then** I will be directed to the `/characters/create` route.
+   - **Then** I will see a "Create Character" button.
+5. **When** I click on the "Create Character" button
+   - **Then** I will be directed to the `/characters/create` route.
 
 
-## Saved and Unsave Decks
-As a user, I want to be able to save or delete decks that I want to study or don't want to keep studying anymore.
+## Character CRUD
+As a **logged-in user**, I want to be able create, edit, and delete character sheets.
 
 ### Questions
-- Will the the user need to be logged in to see their saved decks?
-  - Yes
-- How can a user save a deck?
-  - The user will have access to a `save` button on the `/adventures/preview/deckId` route for all decks that are not saved
-- How can a user unsave a deck?
-  - If the deck is already saved then the `save` button will instead render as a `unsave` button to delete the deck from their saved decks
+- How will the user create characters?
+   - The user can use the navbar to navigate to the `/characters/create` route or navigate to it via the button on the splash page.
+- What will be on the `/characters/create` route?
+   - The route will have a form with all the required information to fill out in a streamlined manner. First will be the basic information such as name, race, and class.
+- How will stats be determined?
+   - Stat scores will be rolled and displayed at the top. There will be a reroll stats button as well. When the user moves to the stats section of the character creator then it will give a description of what each stat does as well.
+- How can a user edit or delete a character?
+   - From the home page the user can click on the character they want to enter and be navigated to the individual character page. Here there will be an edit and delete button for the character.
+- Will users be able to upload a picture for the character?
+   - Yes, images will be hosted with aws.
+
 
 ### Acceptance Criteria
 
-1. **Given** that I'm a **logged-in user**, and
-   - **When** I'm on the  route `/adventures/preview/deckId` for an unsaved deck
-   - **Then** there will be a button to save the deck
-2. **Given** that I'm a **logged-in user**, and
-   - **When** I'm on the  route `/adventures/preview/deckId` for a saved deck
-   - **Then** there will be a button to unsave the deck
+1. **Given** that I'm a **logged-in user**
+   - **When** I'm on the `/` page
+   - **Then** there will be a create character button in the navbar on on the page.
+2. **When** I navigate to the `/characters/create` page
+   - **Then** I will see an array of 6 stat values at the top of the page and a form with questions pertaining to my character.
+3. **When** I click reroll stats
+   - **Then** I will see the array of 6 stat values at the top change.
+4. **When** I fill out all options in the form and hit create
+   - **Then** I will be redicted to the `/` route and see my new character created with the image I uploaded.
+5. **When** I navigate to the `/characters/:characterId` page
+   - **Then** I will see all the information about my character on my character sheet with an edit and delete button.
+6. **When** I click the edit button on the `/characters/:characterId` page
+   - **Then** I will be able to change the information within the character sheet.
+7. **When** I click the delete button on the `/characters/:characterId` page
+   - **Then** the character will be deleted and I will be redicted to the `/` route, no longer seeing the character I deleted.
 
-## Study Decks
+
+
+## Character Level Up
+
+As a **logged in user** I want to be able to level up my characters so they can grow with the game.
 
 ### Questions
-- Will the user need to be logged in to study decks?
-  - Yes, the user will need to be logged in to study a deck as the application keeps track of score
-- What path will the user use to study the deck?
-  - The users will be directed to `/adventures/deckId` when choosing to study a deck (either from their saved decks list or from the deck preview page from route `/adventures/previews/deckId`)
-- What will a user who is not logged in see when trying to go the study route, `/adventures/deckId`?
-  - The user will be prompted to sign in in order to actually study the deck
-- How will the user get the answer for the displayed question?
-  - There will be a `show answer button` at the bottom of the flash card
-- How will the user show the next question after the answer?
-  - The user will have two buttons, each which will show the next question. One `correct` and one `incorrect` button to keep track of the users score
-- What will the user see when all questions have been answered?
-  - The user will see a victory screen which displays the number of correct answers over the study deck
-- What route will the update thunk use in order to update the users score in the database?
-  - The thunk will use the `PATCH /api/decks/savedDecks/:id` with the id params to send the updated scores
+- Where will the user level up a character?
+   - From the individual character route at `/characters/:characterId`.
+- How will the user level up a character?
+   - There will be a "Level Up" button on the character sheet page. Once this is clicked the character will be directed to the `/characters/:characterId/levelUp` route.
+- What will the user see on this route?
+   - The user will have a form that prompts ability, spell, and feature choices that the character would gain on level up. This will edit the character once the level up has been saved after all the prompts have finished.
+
 
 ### Acceptance Criteria
 
-1. **Given** I am a user who is not logged in and
-  - **When** I try to view the study page
-  - **Then** I am redicted to login to the website
-2. **Given** I am a user who is logged in and
-  - **When** I try to view the study page
-  - **Then** I am greeted with a start card that shows a begin studying button
-3. **Given** I am a user who is logged in and
-  - **When** I click the begin studying button
-  - **Then** I am shown a random question from the deck's question list
-4. **Given** I am a user who is logged in and
-  - **When** I click the show answer button
-  - **Then** I am shown the answer to the current question
-5. **Given** I am a user who is logged in and
-  - **When** I click the correct button after seeing the answer
-  - **Then** I am shown another random question and my score is incremented by 1
-6. **Given** I am a user who is logged in and
-  - **When** I click the incorrect answer button
-  - **Then** I am shown another random question without my score changing
+1. **Given** I am a logged in user on a character sheet page
+   - **When** I click the level up button
+   - **Then** I am redicted to the `/characters/:characterId/levelUp` route.
+2. **When** I get to said route
+   - **Then** I am shown a form with feature choices appropriate to the class of the selected character.
+3. **When** I finish answering all questions about the level up
+  - **Then** I am redicted to the `/character/:characterId` route for said character and I can see the character's new level and changes.
+
+
+## Character Level Up
+
+### Questions
+- Where will the user level up a character?
+   - From the individual character route at `/characters/:characterId`.
+- How will the user level up a character?
+   - There will be a "Level Up" button on the character sheet page. Once this is clicked the character will be directed to the `/characters/:characterId/levelUp` route.
+- What will the user see on this route?
+   - The user will have a form that prompts ability, spell, and feature choices that the character would gain on level up. This will edit the character once the level up has been saved after all the prompts have finished.
+
+
+### Acceptance Criteria
+
+1. **Given** I am a logged in user on a character sheet page
+   - **When** I click the level up button
+   - **Then** I am redicted to the `/characters/:characterId/levelUp` route.
+2. **When** I get to said route
+   - **Then** I am shown a form with feature choices appropriate to the class of the selected character.
+3. **When** I finish answering all questions about the level up
+  - **Then** I am redicted to the `/character/:characterId` route for said character and I can see the character's new level and changes.
