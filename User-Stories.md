@@ -105,15 +105,15 @@ on this device**.
 
 ### Questions
 - What routes will be utlizied?
-  - The user logout route will be used to delete the user token
+   - The user logout route will be used to delete the user token
 Where will the user be redirected to when logged out?
-  - The user will be redirected to the logged out, home page
+   - The user will be redirected to the logged out, home page
 
 1. **Given** that I am a logged in user
-  - **When** I click the logout button
-  - **Then** I will be logged out of the website, with my user token being removed from state.
+   - **When** I click the logout button
+   - **Then** I will be logged out of the website, with my user token being removed from state.
 2. **When** I log out
-  - **Then** I will be redirected to the home page as a logged out user.
+   - **Then** I will be redirected to the home page as a logged out user.
 
 ## Logged Out Splash Page
 
@@ -143,15 +143,15 @@ As a **logged-in user**, I want to **see all the characters in EasySheets**, so 
 
 ### Questions
 - What routes should we use for viewing all the characters?
-  - Created character sheets will all be viewable on the root page after login, `/` route
+   - Created character sheets will all be viewable on the root page after login, `/` route
 - What will logged in users see when viewing the splash page?
-  - Users will see a page with character cards that have an image of the character, the character name, and the character race/class combination.
+   - Users will see a page with character cards that have an image of the character, the character name, and the character race/class combination.
 - What will happen when the user clicks on a character card?
-  - User will be directed to the `/characters/:characterId` route to see the character sheet
+   - User will be directed to the `/characters/:characterId` route to see the character sheet
 - How will users filter what character cards are shown?
-  - The splash page will container a vertical options bar to filter based on tags, classes, and race.
+   - The splash page will container a vertical options bar to filter based on tags, classes, and race.
 - How will the user create a character?
-  - The splash page, and navigation bar, will have a link to the `/characters/create` route, where users can create new characters.
+   - The splash page, and navigation bar, will have a link to the `/characters/create` route, where users can create new characters.
 
 
 ### Acceptance Criteria
