@@ -3,10 +3,11 @@
 ## MVP(Minimum Viable Product)
 ## 1. Live Application
    - Host on Heroku
-## 2. User Account Creation/Login. Demo/Guest Login
-   - Users can create new account
-   - Users can sign into their account
-   - Users can only use application features after logging in (creating and viewing character sheets)
+## 2. User Account Creation and Login.
+   - Users can create a new account with a new username and email
+   - Users can log into their existing account with username and password
+   - Users can only use certain application features after logging in (creating and viewing character sheets)
+   - Demo login button for quick demonstration purposes of the application
 ## 3. Character Sheets CRUD
    - Users can only view their character sheets while logged in
    - Logged in users can create new character sheets to view, edit, and/or delete
