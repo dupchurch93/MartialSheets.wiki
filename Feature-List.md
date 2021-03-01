@@ -6,21 +6,19 @@
 ## 2. User Account Creation/Login. Demo/Guest Login
    - Users can create new account
    - Users can sign into their account
-   - Users can only use application features after logging in (creating and using decks)
-## 3. Decks
-   - Users can view decks and their questions whether logged in or logged out
-   - Logged in users can save decks to be studied at later times
-   - Logged in users can create decks which will be added to their saved decks at the time of creation
-   - Logged in users can delete decks from their saved list or decks they have created
-## 4. SavedDecks
-   - Users can saved decks to study later
-   - Users can remove decks from their saved list
-## 5. Tags
-   - Users give decks tags that specify their content
-   - Tags can be browsed to find decks of similar content
-   - Decks can have multiple tags
-## 6. Search
-   - Users can search by deck title or tag type
+   - Users can only use application features after logging in (creating and viewing character sheets)
+## 3. Character Sheets CRUD
+   - Users can only view their character sheets while logged in
+   - Logged in users can create new character sheets to view, edit, and/or delete
+   - Users will be able to roll for stats in the traditional Dungeons and Dragons style
+## 4. Character Level Up
+   - Users can "level up" a character with a click of a button
+   - Leveling up the character will streamline options to pick abilities, feats, and/or spells
+## 5. Search Feature for Abilities, Feats, Spells, and Equipment
+   - Utilize the DnD 5E api in order to have compendium to look up when creating characters
+   - Users can utilize this feature whether logged in or logged out
+## 6. Random Character Generation
+   - A "Random" character generator will create a mix of race, class, and stats to come up with a psuedo-randomized character for quick character creation
 ## 7. Production README
    - Brief explanation of what the app is and does
    - Link to live site
@@ -29,3 +27,6 @@
    - Discussion of two features that show off the team's technical abilities
    - Discussion of both challenges faced and the way the team solved them
    - Code snippets to highlight the best code
+
+### Bonus Features
+   - Implemeting point buy and standard array for character creation stats
