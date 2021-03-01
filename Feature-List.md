@@ -18,8 +18,9 @@
 ## 5. Search Feature for Abilities, Feats, Spells, and Equipment
    - Utilize the DnD 5E api in order to have compendium to look up when creating characters
    - Users can utilize this feature whether logged in or logged out
-## 6. Random Character Generation
-   - A "Random" character generator will create a mix of race, class, and stats to come up with a psuedo-randomized character for quick character creation
+## 6. Character Tags
+   - Character tags will be used for filtering which characters are for specific campaigns
+   - Users will be able to create custom tags and filter their character viewing based on tags
 ## 7. Production README
    - Brief explanation of what the app is and does
    - Link to live site

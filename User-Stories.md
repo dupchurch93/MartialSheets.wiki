@@ -11,31 +11,27 @@ a form**, so that I can **access my private information**.
   - User will login via `/login` route
 - Where should the user be redirected after login?
   - User will be redirected to the `/` homepage
-- Will we allow OAuth authentication via a third party?
-  - Not yet -- maybe in a future story
 - What happens if the user doesn't exist yet?
-  - Display the message ```Invalid Login :( please try again.```
+  - Display the message ```Invalid Login. Please try again.```
 - What happens if the user enters the wrong password?
-  - Display the message ```Invalid Login :( please try again.```
-- Should this story include allowing a user to reset their password?
-  - Not yet -- maybe in a future story
+  - Display the message ```Invalid Login. Please try again.```
 - Should logging in use session-based or use token-based authentication?
-  - We will use token-based auth for now
+  - We will use token-based authentication
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a logged-out user and
-   - **When** I'm on the `/login` route
+   - **When** I'm on the `/` route
    - **Then** there will be a login form with an email and password field and a
      "Login" button to submit the form.
 2. **When** I try to fill out the form with an invalid email and password
    combination and press Enter or press the "Login" button
    - **Then** at the top of the form, I will see a red message
-     `Invalid Login :( please try again.`
+     `Invalid Login. Please try again.`
 3. **When** I try to fill out the form with an email that doesn't exist in the
    system and press Enter or press the "Login" button
    - **Then** at the top of the form, I will see a red message
-     `Invalid Login :( please try again.`
+     `Invalid Login. Please try again.`
 4. **When** I try to fill out the form with a valid email and password and press
    press Enter or press the "Login" button
    - **Then** I will be redirected to the homepage at the `/` route.
@@ -51,7 +47,7 @@ a form**, so that I can **access my private information**.
 ## Signup
 
 As an **unauthorized user**, I want to **be able to sign up for the website
-via a signup form**, so that I can **access GameScape**.
+via a signup form**, so that I can **access EasySheets**.
 
 ### Questions
 
@@ -66,7 +62,7 @@ via a signup form**, so that I can **access GameScape**.
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who has not signed up yet and
-   - **When** I'm on the `/signup` route
+   - **When** I'm on the `/` route
    - **Then** there will be a signup form with an email, username, and password
      field and a "Sign Up" button to submit the form.
 2. **When** I try to fill out the form with an email or username that already
@@ -82,20 +78,20 @@ via a signup form**, so that I can **access GameScape**.
    - **Then** I will be redirected to the homepage at the `/` route.
 4. **Given** that I am a user that just signed up
    - **When** I refresh the homepage at the `/` route
-   - **Then** I will still be logged in
+   - **Then** I will still be logged in.
 
 ## Demo User
 
-As a **first-time user who just wants to demo GameScape**, I want to **be able to
+As a **first-time user who just wants to demo EasySheets**, I want to **be able to
 try out the site with a demo user login via a single button click on the login
-and signup form**, so that I can **access GameScape without having to go through
+and signup form**, so that I can **access EasySheets without having to go through
 the trouble of creating a new account**.
 
 ### Questions
 - What routes are used?
   - The login route will be utilized with demo/test user information
 - Will the demo user have all functionality of a normal user?
-  - Yes, the demo user can save and delete decks, study decks, and search decks
+  - Yes, the demo user can create, edit, or delete characters.
 
 1. **Given** that I am a logged out user
   - **When** I click the demo user button
@@ -119,38 +115,59 @@ Where will the user be redirected to when logged out?
 2. **When** I log out
   - **Then** I will be redirected to the home page as a logged out user.
 
-## See all the Decks
+## Logged Out Splash Page
 
-As a **logged-in user**, I want to **see all the decks in GameScape**, so that I can **preview decks and save them for study**.
+As a **logged-out user**, I want to **see the content on the splash page**, so that I can **view the examples or sign up/login**.
 
 ### Questions
-- Will the user need to be logged in to see the decks?
-  - Users can see decks whether logged in or logged out
-- What routes should we use for viewing all the decks?
-  - User will view all decks at the `/adventures/explore` route
-- What will happen when the user clicks on a deck?
-  - User will be directed to the `/adventures/preview/:deckId` route for the deck
-- What happens when the user saves the deck?
-  - The deck is added the `SavedDecks` table for that userId and deckId
-- What route will this call when the user saves the deck?
-  - This will call the `POST /api/decks/savedDecks/:id` route
-- What happens if the deck is already saved in the SavedDeck for the user?
-  - The deck will not be displayed in the explore decks page
-
+- What will logged out users see when viewing the splash page?
+  - Logged out users wil see an 'about the site' description along with an example character card and example character sheet. They will also see login and sign up forms.
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who has not signed up yet and
-   - **When** I'm on the `/adventures/explore` route
-   - **Then** I will be able to see all decks and go to their preview pages
-2. **When** I click on a deck link
-   - **Then** I will be redicted to that deck's page of route `/adventures/preview/:deckId`.
-3. **Given** that I am a user that is logged in
-   - **When** I click on a deck link
-   - **Then** I will be redicted to that deck's page of route `/adventures/preview/:deckId`.
-   1. **Given** that I'm a user that is logged in
-   - **When** I'm on the `/adventures/explore` route
-   - **Then** I will be able to see all decks that I do not already have saved.
+   - **When** I navigate to `EasySheets.com/`
+   - **Then** I will see a login in form.
+2. **When** I click on the sign up button (while displaying the login form)
+   - **Then** I the login form will switch to the sign up form.
+3. **Given** that I am a user who has not signed up yet and
+   - **When** I enter in the correct details to the sign up form
+   - **Then** I will be logged in and see the logged in splash page.
+1. **Given** that I'm a user that is not logged in yet, but has an account
+   - **When** I enter in my correct credentials
+   - **Then** I will be logged in and see any previously made characters on the logged in splash page.
+
+## Logged In Splash Page/Character Sheet Viewing
+
+As a **logged-in user**, I want to **see all the characters in EasySheets**, so that I can **access their information or edit them**.
+
+### Questions
+- What routes should we use for viewing all the characters?
+  - Created character sheets will all be viewable on the root page after login, `/` route
+- What will logged in users see when viewing the splash page?
+  - Users will see a page with character cards that have an image of the character, the character name, and the character race/class combination.
+- What will happen when the user clicks on a character card?
+  - User will be directed to the `/characters/:characterId` route to see the character sheet
+- How will users filter what character cards are shown?
+  - The splash page will container a vertical options bar to filter based on tags, classes, and race.
+- How will the user create a character?
+  - The splash page, and navigation bar, will have a link to the `/characters/create` route, where users can create new characters.
+
+
+### Acceptance Criteria
+
+1. **Given** that I'm a logged in user
+  - **When** I navigate to `/`
+  - **Then** I will see any previously created characters represented in character cards with the newest first.
+2. **When** I click on a filter from the left panel
+  - **Then** I will only see character cards that pertain to that filter.
+3. **When** I click on a character card
+  - **Then** I will be redicted to that character's page of route `/characters/:characterId`.
+4. **When** I'm on the `/`
+  - **Then** I will see a 'Create Character' button.
+5. **When** I click on the 'Create Character' button
+  - **Then** I will be directed to the `/characters/create` route.
+
 
 ## Saved and Unsave Decks
 As a user, I want to be able to save or delete decks that I want to study or don't want to keep studying anymore.
