@@ -114,6 +114,8 @@ on this device**.
 Where will the user be redirected to when logged out?
     - The user will be redirected to the logged out, home page
 
+### Acceptance Criteria
+
 1. **Given** that I am a logged in user
     - **When** I click the logout button
     - **Then** I will be logged out of the website, with my user token being removed from state.
