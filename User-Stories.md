@@ -96,6 +96,8 @@ the trouble of creating a new account**.
 - Will the demo user have all functionality of a normal user?
     - Yes, the demo user can create, edit, or delete characters.
 
+### Acceptance Criteria
+
 1. **Given** that I am a logged out user
    - **When** I click the demo user button
    - **Then** I will be logged into a demo account.
