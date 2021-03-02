@@ -3,62 +3,80 @@ Schema for PostgresQL
 
 ## `Users`
 
+User table keeping track of user information.
+
 | column name      | data type | details                   |
 | :--------------- | :-------: | :------------------------ |
 | `id`             |  integer  | not null, primary key     |
 | `username`       |  string   | not null, indexed, unique |
 | `email`          |  string   | not null, indexed, unique |
-| `phoneNumber`      | integer  |                |
 | `hashedPassword` |  string   | not null                  |
-| `firstName`      | string  | not null                  |
-| `lastName`      | string  | not null                  |
-| `isOrg`      | boolean  | default false                  |
 | `createdAt`      | datetime  | not null                  |
 | `updatedAt`      | datetime  | not null                  |
 
-- unique index on `username`
-- unique index on `email`
-- User `belongsToMany` `Resources` through `Claim-Status`
-- User `hasMany` `Resources` association on posterID
+- User `hasMany` `Characters`
 
-## `Resources`
+## `Characters`
+
+The character table houses all character data for the character sheet. This will have most of the information and will be a fairly large table. All other tables will be connected to characters.
 
 | column name    | data type | details               |
 | :------------- | :-------: | :-------------------- |
 | `id`           |  integer  | not null, primary key |
-| `posterId`         |  integer   | not null, foreign key             |
+| `userId`         |  integer   | not null, foreign key             |
 | `name`  |   string    | not null              |
-| `description`  |   text    | not null              |
-| `image` |   string    |               |
-| `quantity`       |  integer   | not null              |
-| `catName`       |  string   | not null              |
-| `startsAt`       |  date   | not null              |
-| `endsAt`       |  date   | not null              |
-| `locationId`       |  integer   | not null, foreign key              |
-| `createdAt`    | datetime  | not null              |
-| `updatedAt`    | datetime  | not null              |
+| `level`  |   int    | not null, default 1            |
+| `race` |   string    |      not null         |
+| `class`       |  integer   | not null              |
+| `subclass`       |  string   |               |
+| `proficiencies`       |  string   | not null, JSON string object listing character proficiencies             |
+| `background`       |  string   | not null             |
+| `alignment`    | string  | not null              |
+| `attributes`    | datetime  | not null, JSON string object listing character attributes              |
+| `personality`    | datetime  | not null, JSON string object listing character traits, flaws, bonds, and ideals          |
+| `inventory`    | text  |            |
+| `description`    | text  | Any additional details or backstory for your character            |
 
-- Resource `belongsTo` `User` on `posterId`
-- Resource `belongsToMany` `Users` through `Claim-Status`
-- Resource `belongsTo` `Location` on `locationId`
+- Character belongs to a `User`
+- Character has many `Tags` through `CharacterTags`
+- Character has many `Abilities` through `CharacterAbilities`
 
-## `Location`
+## `Tags`
 
 | column name | data type | details                        |
 | :---------- | :-------: | :----------------------------- |
 | `id`        |  integer  | not null, primary key          |
-| `state`    |  string  | not null |
-| `city`      |  string   | not null |
-| `latitude`      |  decimal   | not null |
-| `longitude`      |  decimal   | not null |
-| `createdAt` | datetime  | not null                       |
-| `updatedAt` | datetime  | not null                       |
+| `name`    |  string  | not null |
 
-## `Claim-Status` (Join Table)
+- Tag has many `Characters` through `CharacterTags`
 
-| column name  | data type | details                 |
-| :----------- | :-------: | :---------------------- |
-| `id`         |  integer  | not null, primary key   |
-| `claimUserId` |  integer  | not null, foreign key   |
-| `resourceId`   |  integer  | not null, foreign key   |
-| `quantitiy`     |  integer  | not null |
+## `Abilities`
+
+| column name | data type | details                        |
+| :---------- | :-------: | :----------------------------- |
+| `id`        |  integer  | not null, primary key          |
+| `name`    |  string  | not null |
+| `description`    |  string  | not null, explanation of the feature|
+| `source`    |  string  | not null, requirements for the ability, format will be level:class:subclass |
+
+- Ability has many `Characters` through `CharacterTags`
+
+## `CharacterTags`
+
+| column name | data type | details                        |
+| :---------- | :-------: | :----------------------------- |
+| `id`        |  integer  | not null, primary key          |
+| `characterId`    |  int  |  not null, foreign key |
+| `tagId`    |  int  |  not null, foreign key |
+
+- Joins table of `Characters` and `Tags`
+
+## `CharacterAbilities`
+
+| column name | data type | details                        |
+| :---------- | :-------: | :----------------------------- |
+| `id`        |  integer  | not null, primary key          |
+| `characterId`    |  int  |  not null, foreign key |
+| `abilityId`    |  int  |  not null, foreign key |
+
+- Joins table of `Characters` and `Abilities`
