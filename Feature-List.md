@@ -15,7 +15,7 @@
 ## 4. Character Level Up
    - Users can "level up" a character with a click of a button
    - Leveling up the character will streamline options to pick abilities, feats, and other features
-## 5. Search Feature for Abilities, Feats, Spells, and Equipment
+## 5. Search Feature for Abilities, Feats, and Equipment
    - Utilize the DnD 5E api in order to look up many different features and items
 ## 6. Character Tags
    - Character tags will be used for filtering which characters are for specific campaigns
