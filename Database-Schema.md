@@ -1,5 +1,5 @@
 Schema for PostgresQL
-[[images/MartialSheets.png]]
+[[images/MartialSheetsSchema.png]]
 
 ## `Users`
 
