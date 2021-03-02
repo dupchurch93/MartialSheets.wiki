@@ -29,6 +29,7 @@ The character table houses all character data for the character sheet. This will
 | `race` |   string    |      not null         |
 | `class`       |  integer   | not null              |
 | `subclass`       |  string   |               |
+| `imgURL` | string|     |
 | `proficiencies`       |  string   | not null, JSON string object listing character proficiencies             |
 | `background`       |  string   | not null             |
 | `alignment`    | string  | not null              |
