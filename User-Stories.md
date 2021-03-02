@@ -52,12 +52,15 @@ via a signup form**, so that I can **access EasySheets**.
 ### Questions
 
 - Will the user enter a username and an email address to signup?
+    - Yes, both will be required.
 - Will we confirm their password during signup?
-- What routes should we use for signup?
+    - Yes, this will be confirmed.
 - Where should the user be redirected after signup?
-- Will we allow OAuth authentication via a third party?
+    - The splash page, but authenticated this time.
 - What happens if the user with the username or email already exists?
+    - The user will have an error displayed.
 - What happens if the user enters the wrong password confirmation?
+    - The user will have an error displayed.
 
 ### Acceptance Criteria
 
